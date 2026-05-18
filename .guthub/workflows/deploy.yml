@@ -1,0 +1,36 @@
+name: deploy node js application to Hostinger
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+
+    steps:
+      - name: Checkout code #first step
+        uses: actions/checkout@v2 # Checkout the repository
+
+      - name: Deploy Via SSH
+        uses: appleboy/ssh-actions@v1.0.3
+        with:
+          host: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USERNAME }}
+          password: ${{ secrets.HOSTINGER_PASSWORD }}
+          port: 22
+          script: |
+            cd /path/to/your/app
+            npm install --production
+            pm2 restart all
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build application
+        run: npm run build
+
+      - name: Deploy to Hostinger
+        env:
+          HOS
